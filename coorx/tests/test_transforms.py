@@ -405,6 +405,15 @@ class CompositeTransform(unittest.TestCase):
         assert composite.map((1, 1, 1)).tolist() == t3.map(t2.map(t1.map((1, 1, 1)))).tolist()
         assert composite.map((1, 1, 1)).tolist() == explicit.map((1, 1, 1)).tolist()
 
+    def test_dims_with_dimension_changes(self):
+        first = coorx.AffineTransform(matrix=np.eye(3, 2), offset=np.zeros(3))
+        last = coorx.AffineTransform(matrix=np.eye(4, 3), offset=np.zeros(4))
+        chain = coorx.CompositeTransform([first, last])
+
+        assert chain.dims == (2, 4)
+        assert chain.inverse.dims == (4, 2)
+        assert chain.map(np.zeros((5, 2))).shape == (5, 4)
+
     def test_as_affine(self):
         t1 = coorx.STTransform(scale=(2, 3, 1))
         t2 = coorx.TTransform(offset=(3, 4, 0))
