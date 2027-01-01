@@ -171,7 +171,7 @@ class CompositeTransform(Transform):
     def dims(self):
         if len(self.transforms) == 0:
             return (None, None)
-        return self.transforms[-1].dims[0], self.transforms[0].dims[1]
+        return self.transforms[0].dims[0], self.transforms[-1].dims[1]
 
     def set_params(self, transforms=None):
         self._state.setdefault("transforms", [])
